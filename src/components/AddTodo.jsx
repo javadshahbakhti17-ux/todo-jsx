@@ -6,7 +6,9 @@ export default function AddTodo() {
 
   const inputRef = useRef();
 
-  function handleAdd() {
+  function handleAdd(e) {
+    e.preventDefault();
+
     const value = inputRef.current.value;
 
     if (!value.trim()) return;
@@ -19,16 +21,13 @@ export default function AddTodo() {
 
   return (
     <form
-      onSubmit={(e) => {
-        e.preventDefault();
-        handleAdd();
-      }}
+      onSubmit={handleAdd}
       className="flex gap-2 p-4"
     >
       <input
         ref={inputRef}
-        className={`border p-2 rounded w-full ${
-          darkMode ? "bg-gray-800 text-white border-gray-700" : "bg-white text-black border-gray-300"
+        className={`border p-2 rounded w-full
+           ${ darkMode ? "bg-gray-800 text-white border-gray-700" : "bg-white text-black border-gray-300"
         }`}
         placeholder="Add todo..."
       />

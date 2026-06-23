@@ -10,7 +10,10 @@ export default function TodoProvider({ children }) {
 
   const [search, setSearch] = useState("");
 
-  const [darkMode, setDarkMode] = useState(false);
+  const [darkMode, setDarkMode] = useState(() => {
+    const saved = localStorage.getItem("darkMode");
+    return saved ? JSON.parse(saved) : false;
+  });
 
   const [editId, setEditId] = useState(null);
   const [editText, setEditText] = useState("");
@@ -20,13 +23,17 @@ export default function TodoProvider({ children }) {
     localStorage.setItem("todos", JSON.stringify(todos));
   }, [todos]);
 
+  useEffect(() => {
+      localStorage.setItem("darkMode",JSON.stringify(darkMode));
+   }, [darkMode]);
+
   // add todo
-  const addTodo = useCallback((text) => {
+  const addTodo = useCallback((value) => {
     setTodos((prev) => [
       ...prev,
       {
         id: Date.now(),
-        text,
+        text: value,
         completed: false,
       },
     ]);
